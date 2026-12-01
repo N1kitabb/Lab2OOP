@@ -1,10 +1,13 @@
-import java.awt.Desktop;
-import java.net.URI;
+import ui.ConsoleInput;
+import ui.MainMenu;
+import java.io.PrintStream;
 
-public void openBrowser(String url) {
-    try {
-        Desktop.getDesktop().browse(new URI(url));
-    } catch (Exception e) {
-        System.out.println("Не удалось открыть браузер: " + e.getMessage());
+public class Main {
+    public static void main(String[] args) throws Exception {
+        System.setOut(new PrintStream(System.out, true, "UTF-8"));
+
+        ConsoleInput input = new ConsoleInput();
+        MainMenu menu = new MainMenu(input);
+        menu.printMainMenu();
     }
 }
